@@ -1,0 +1,13 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")"
+python3 -B - <<'PY'
+import sys
+
+from tw_ban_check.hygiene import scan
+
+problem = scan(".")
+if problem:
+    sys.exit(problem)
+PY
+python3 -B -m unittest discover -s tests -v
